@@ -1,4 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Capacitor } from '@capacitor/core';
+import { SplashScreen } from '@capacitor/splash-screen';
+import { StatusBar, Style } from '@capacitor/status-bar';
 import {
   Camera,
   CheckSquare,
@@ -110,7 +113,18 @@ export default function App() {
     };
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', themeColors[settings.themeSeed]);
+
+    if (Capacitor.isNativePlatform()) {
+      StatusBar.setStyle({ style: Style.Dark }).catch(() => {});
+      StatusBar.setBackgroundColor({ color: themeColors[settings.themeSeed] }).catch(() => {});
+    }
   }, [settings]);
+
+  useEffect(() => {
+    if (Capacitor.isNativePlatform()) {
+      SplashScreen.hide().catch(() => {});
+    }
+  }, []);
 
   const notify = useCallback((message: string, onUndo?: () => void) => {
     if (snackTimerRef.current) window.clearTimeout(snackTimerRef.current);

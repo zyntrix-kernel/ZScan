@@ -37,8 +37,8 @@ const THEME_SEEDS: { id: ThemeSeed; label: string; swatch: string; container: st
 ];
 
 const CAPACITOR_SNIPPET = `npm install && npm run build
-npm install @capacitor/core @capacitor/cli @capacitor/android
 npx cap add android && npx cap sync android
+python3 scripts/apply-android-branding.py
 cd android && ./gradlew assembleDebug`;
 
 export const SettingsView: React.FC<SettingsViewProps> = ({

@@ -1,3 +1,6 @@
+import { Capacitor } from '@capacitor/core';
+import { Directory, Filesystem } from '@capacitor/filesystem';
+import { Share } from '@capacitor/share';
 import { jsPDF } from 'jspdf';
 import type { PdfExportOptions, ScanDocument } from '../types';
 import {
@@ -131,20 +134,77 @@ export function triggerAnchorDownload(blobUrl: string, filename: string): void {
   }, 1500);
 }
 
-/** Downloads a Blob reliably across phones, tablets, desktops, and embedded previews. */
+/** Converts a Blob into raw base64 data (without the data: prefix) for Capacitor Filesystem. */
+function blobToBase64(blob: Blob): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      const result = typeof reader.result === 'string' ? reader.result : '';
+      const commaIdx = result.indexOf(',');
+      resolve(commaIdx >= 0 ? result.slice(commaIdx + 1) : result);
+    };
+    reader.onerror = () => reject(reader.error ?? new Error('Could not encode file'));
+    reader.readAsDataURL(blob);
+  });
+}
+
+/** Downloads a Blob reliably across phones, tablets, desktops, and native Android APK. */
 export async function savePdfToDevice(blob: Blob, filename: string): Promise<'saved' | 'downloaded'> {
+  if (Capacitor.isNativePlatform()) {
+    const base64 = await blobToBase64(blob);
+    try {
+      await Filesystem.writeFile({
+        path: `ZScan/${filename}`,
+        data: base64,
+        directory: Directory.Documents,
+        recursive: true,
+      });
+      return 'saved';
+    } catch {
+      const cached = await Filesystem.writeFile({
+        path: filename,
+        data: base64,
+        directory: Directory.Cache,
+        recursive: true,
+      });
+      await Share.share({
+        title: filename,
+        url: cached.uri,
+        dialogTitle: 'Save or share PDF',
+      });
+      return 'saved';
+    }
+  }
+
   const url = URL.createObjectURL(blob);
   triggerAnchorDownload(url, filename);
   setTimeout(() => URL.revokeObjectURL(url), 60_000);
   return 'downloaded';
 }
 
-/** Shares the generated PDF via native Web Share API, falling back cleanly if unsupported. */
+/** Shares the generated PDF via native Android/iOS Share sheet or Web Share API, falling back cleanly if unsupported. */
 export async function sharePdfFile(
   blob: Blob,
   filename: string,
   title: string
 ): Promise<'shared' | 'fallback-downloaded'> {
+  if (Capacitor.isNativePlatform()) {
+    const base64 = await blobToBase64(blob);
+    const cached = await Filesystem.writeFile({
+      path: filename,
+      data: base64,
+      directory: Directory.Cache,
+      recursive: true,
+    });
+    await Share.share({
+      title,
+      text: `Shared from ZScan: ${filename}`,
+      url: cached.uri,
+      dialogTitle: 'Share PDF',
+    });
+    return 'shared';
+  }
+
   const file = new File([blob], filename, { type: 'application/pdf' });
   const nav = navigator as Navigator & {
     canShare?: (data?: ShareData) => boolean;
@@ -197,8 +257,35 @@ export function printPdfBlob(blob: Blob): void {
   };
 }
 
-/** Exports a single page image as JPG download using a blob URL for mobile reliability. */
+/** Exports a single page image as JPG download using a blob URL or native Filesystem inside APK. */
 export async function downloadImageDataUrl(dataUrl: string, filename: string): Promise<void> {
+  if (Capacitor.isNativePlatform()) {
+    const commaIdx = dataUrl.indexOf(',');
+    const base64 = commaIdx >= 0 ? dataUrl.slice(commaIdx + 1) : dataUrl;
+    try {
+      await Filesystem.writeFile({
+        path: `ZScan/${filename}`,
+        data: base64,
+        directory: Directory.Documents,
+        recursive: true,
+      });
+      return;
+    } catch {
+      const cached = await Filesystem.writeFile({
+        path: filename,
+        data: base64,
+        directory: Directory.Cache,
+        recursive: true,
+      });
+      await Share.share({
+        title: filename,
+        url: cached.uri,
+        dialogTitle: 'Save or share image',
+      });
+      return;
+    }
+  }
+
   try {
     const resp = await fetch(dataUrl);
     const blob = await resp.blob();

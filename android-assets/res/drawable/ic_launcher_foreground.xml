@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Scaled cleanly to keep all rounded scanner corners inside Android's 66dp adaptive safe zone -->
+    <group
+        android:translateX="21.23"
+        android:translateY="21.23"
+        android:scaleX="0.128"
+        android:scaleY="0.128">
+        <!-- Subtle inner tonal frame -->
+        <path
+            android:pathData="M124,34 L388,34 A90,90 0 0 1 478,124 L478,388 A90,90 0 0 1 388,478 L124,478 A90,90 0 0 1 34,388 L34,124 A90,90 0 0 1 124,34 Z"
+            android:strokeColor="#24A6E4C7"
+            android:strokeWidth="6" />
+        <!-- Optical scan beam -->
+        <path android:pathData="M102,246 L410,246 A10,10 0 0 1 420,256 A10,10 0 0 1 410,266 L102,266 A10,10 0 0 1 92,256 A10,10 0 0 1 102,246 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="92"
+                    android:startY="256"
+                    android:endX="420"
+                    android:endY="256">
+                    <item android:offset="0" android:color="#009BE5C4" />
+                    <item android:offset="0.22" android:color="#7A9BE5C4" />
+                    <item android:offset="0.5" android:color="#BFD9FAEB" />
+                    <item android:offset="0.78" android:color="#7A9BE5C4" />
+                    <item android:offset="1" android:color="#009BE5C4" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <!-- Rounded scanner corner brackets -->
+        <path
+            android:pathData="M84,182 v-42 c0,-33.137 26.863,-60 60,-60 h42 M326,80 h42 c33.137,0 60,26.863 60,60 v42 M428,330 v42 c0,33.137 -26.863,60 -60,60 h-42 M186,432 h-42 c-33.137,0 -60,-26.863 -60,-60 v-42"
+            android:strokeColor="#FFA6E6C8"
+            android:strokeWidth="26"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <!-- Sculptural Z mark -->
+        <path
+            android:pathData="M170,164 H342 L176,348 H342"
+            android:strokeWidth="46"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round">
+            <aapt:attr name="android:strokeColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="160"
+                    android:startY="150"
+                    android:endX="352"
+                    android:endY="366">
+                    <item android:offset="0" android:color="#FFFFFFFF" />
+                    <item android:offset="1" android:color="#FFD7F4E6" />
+                </gradient>
+            </aapt:attr>
+        </path>
+    </group>
+</vector>
