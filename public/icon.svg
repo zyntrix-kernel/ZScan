@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="48" y1="36" x2="464" y2="484" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#27795F" />
+      <stop offset="55%" stop-color="#1E5F4B" />
+      <stop offset="100%" stop-color="#123F31" />
+    </linearGradient>
+    <radialGradient id="glow" cx="0.28" cy="0.2" r="0.75">
+      <stop offset="0%" stop-color="#6DD5AA" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#1E5F4B" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="beam" x1="92" y1="256" x2="420" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9BE5C4" stop-opacity="0" />
+      <stop offset="22%" stop-color="#9BE5C4" stop-opacity="0.48" />
+      <stop offset="50%" stop-color="#D9FAEB" stop-opacity="0.75" />
+      <stop offset="78%" stop-color="#9BE5C4" stop-opacity="0.48" />
+      <stop offset="100%" stop-color="#9BE5C4" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="zGrad" x1="160" y1="150" x2="352" y2="366" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#D7F4E6" />
+    </linearGradient>
+  </defs>
+
+  <!-- Material You tonal squircle container -->
+  <rect width="512" height="512" rx="116" fill="url(#bg)" />
+  <rect width="512" height="512" rx="116" fill="url(#glow)" />
+
+  <!-- Subtle inner tonal frame -->
+  <rect x="34" y="34" width="444" height="444" rx="90" stroke="#A6E4C7" stroke-opacity="0.14" stroke-width="2" />
+
+  <!-- Premium rounded scanner corner brackets -->
+  <path
+    d="M84 182v-42c0-33.137 26.863-60 60-60h42M326 80h42c33.137 0 60 26.863 60 60v42M428 330v42c0 33.137-26.863 60-60 60h-42M186 432h-42c-33.137 0-60-26.863-60-60v-42"
+    stroke="#A6E6C8"
+    stroke-width="26"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Soft optical scan beam across the viewfinder -->
+  <rect x="92" y="246" width="328" height="20" rx="10" fill="url(#beam)" />
+
+  <!-- Sculptural Material-themed Z centered inside the scanner outline -->
+  <path
+    d="M170 164H342L176 348H342"
+    stroke="url(#zGrad)"
+    stroke-width="46"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

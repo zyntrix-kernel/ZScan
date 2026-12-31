@@ -1,0 +1,301 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ================================================================
+   Material You (Material Design 3) Dynamic Tonal Color System
+   Supports 4 seed palettes × Light & Dark modes with WCAG AA contrast
+   ================================================================ */
+
+:root,
+[data-theme="sage"] {
+  --md-primary: #1e5f4b;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #b9ebd4;
+  --md-on-primary-container: #062b1f;
+  --md-secondary: #4a6359;
+  --md-secondary-container: #cfe8dc;
+  --md-on-secondary-container: #0c2119;
+  --md-tertiary: #3b6376;
+  --md-tertiary-container: #bfe8fc;
+  --md-surface: #f5f8f5;
+  --md-surface-dim: #e2e8e4;
+  --md-surface-container-lowest: #ffffff;
+  --md-surface-container-low: #eff4f0;
+  --md-surface-container: #e8efe9;
+  --md-surface-container-high: #e0e8e2;
+  --md-surface-container-highest: #d7e1da;
+  --md-on-surface: #161d1a;
+  --md-on-surface-variant: #44514b;
+  --md-outline: #717f78;
+  --md-outline-variant: #c3cfc8;
+  --md-error: #ba1a1a;
+  --md-error-container: #ffdad6;
+  --md-on-error-container: #410002;
+}
+
+.dark,
+.dark[data-theme="sage"] {
+  --md-primary: #8fd4b8;
+  --md-on-primary: #00382a;
+  --md-primary-container: #0b4a38;
+  --md-on-primary-container: #b9ebd4;
+  --md-secondary: #b2ccc0;
+  --md-secondary-container: #334b42;
+  --md-on-secondary-container: #cfe8dc;
+  --md-tertiary: #a3cde1;
+  --md-tertiary-container: #224b5d;
+  --md-surface: #0f1512;
+  --md-surface-dim: #0b100e;
+  --md-surface-container-lowest: #0a0f0c;
+  --md-surface-container-low: #161d1a;
+  --md-surface-container: #1b2420;
+  --md-surface-container-high: #242e29;
+  --md-surface-container-highest: #2f3a34;
+  --md-on-surface: #e0e7e2;
+  --md-on-surface-variant: #bcc9c1;
+  --md-outline: #86948d;
+  --md-outline-variant: #3f4b45;
+  --md-error: #ffb4ab;
+  --md-error-container: #93000a;
+  --md-on-error-container: #ffdad6;
+}
+
+[data-theme="cobalt"] {
+  --md-primary: #1a5696;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #cfe4ff;
+  --md-on-primary-container: #001d3b;
+  --md-secondary: #515f74;
+  --md-secondary-container: #d5e3f8;
+  --md-on-secondary-container: #0e1c2e;
+  --md-tertiary: #366470;
+  --md-tertiary-container: #b9eaf7;
+  --md-surface: #f5f7fb;
+  --md-surface-dim: #e1e5ed;
+  --md-surface-container-lowest: #ffffff;
+  --md-surface-container-low: #eef2f8;
+  --md-surface-container: #e6ebf4;
+  --md-surface-container-high: #dde4ef;
+  --md-surface-container-highest: #d4dce9;
+  --md-on-surface: #161c24;
+  --md-on-surface-variant: #434d5b;
+  --md-outline: #737d8c;
+  --md-outline-variant: #c2cbd8;
+}
+
+.dark[data-theme="cobalt"] {
+  --md-primary: #9bc8ff;
+  --md-on-primary: #00315f;
+  --md-primary-container: #004580;
+  --md-on-primary-container: #cfe4ff;
+  --md-secondary: #b9c7dc;
+  --md-secondary-container: #39475b;
+  --md-on-secondary-container: #d5e3f8;
+  --md-tertiary: #9dcedb;
+  --md-tertiary-container: #1b4b58;
+  --md-surface: #10141a;
+  --md-surface-dim: #0b0e13;
+  --md-surface-container-lowest: #090c11;
+  --md-surface-container-low: #161c24;
+  --md-surface-container: #1c222c;
+  --md-surface-container-high: #262d38;
+  --md-surface-container-highest: #303844;
+  --md-on-surface: #e0e5ee;
+  --md-on-surface-variant: #c0c8d6;
+  --md-outline: #8992a0;
+  --md-outline-variant: #3f4855;
+}
+
+[data-theme="terracotta"] {
+  --md-primary: #8f4324;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #ffdbcd;
+  --md-on-primary-container: #360f00;
+  --md-secondary: #75584c;
+  --md-secondary-container: #f8dbc9;
+  --md-on-secondary-container: #2b160d;
+  --md-tertiary: #655f31;
+  --md-tertiary-container: #ece4a9;
+  --md-surface: #fbf7f4;
+  --md-surface-dim: #ebe1db;
+  --md-surface-container-lowest: #ffffff;
+  --md-surface-container-low: #f5eee9;
+  --md-surface-container: #efe6df;
+  --md-surface-container-high: #e8ded7;
+  --md-surface-container-highest: #e1d5cd;
+  --md-on-surface: #211a16;
+  --md-on-surface-variant: #52443c;
+  --md-outline: #84746b;
+  --md-outline-variant: #d4c4ba;
+}
+
+.dark[data-theme="terracotta"] {
+  --md-primary: #ffb598;
+  --md-on-primary: #55210b;
+  --md-primary-container: #723115;
+  --md-on-primary-container: #ffdbcd;
+  --md-secondary: #e3bfb0;
+  --md-secondary-container: #5b4135;
+  --md-on-secondary-container: #f8dbc9;
+  --md-tertiary: #d0c88f;
+  --md-tertiary-container: #4d481c;
+  --md-surface: #18120f;
+  --md-surface-dim: #120d0a;
+  --md-surface-container-lowest: #100c09;
+  --md-surface-container-low: #211a16;
+  --md-surface-container: #261f1a;
+  --md-surface-container-high: #312823;
+  --md-surface-container-highest: #3d332d;
+  --md-on-surface: #ede0d9;
+  --md-on-surface-variant: #d2c2b9;
+  --md-outline: #9b8c84;
+  --md-outline-variant: #4f4139;
+}
+
+[data-theme="indigo"] {
+  --md-primary: #3b4b8c;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #dde1ff;
+  --md-on-primary-container: #0c1b54;
+  --md-secondary: #565e73;
+  --md-secondary-container: #dbe2f9;
+  --md-on-secondary-container: #131b2c;
+  --md-tertiary: #4e6073;
+  --md-tertiary-container: #d2e4fb;
+  --md-surface: #f7f7fb;
+  --md-surface-dim: #e3e4ed;
+  --md-surface-container-lowest: #ffffff;
+  --md-surface-container-low: #f0f1f8;
+  --md-surface-container: #e8eaf3;
+  --md-surface-container-high: #e0e2ed;
+  --md-surface-container-highest: #d7dae7;
+  --md-on-surface: #191b22;
+  --md-on-surface-variant: #464957;
+  --md-outline: #767a89;
+  --md-outline-variant: #c6c8d6;
+}
+
+.dark[data-theme="indigo"] {
+  --md-primary: #b9c4ff;
+  --md-on-primary: #1f2e6e;
+  --md-primary-container: #2a3a7a;
+  --md-on-primary-container: #dde1ff;
+  --md-secondary: #bfc6dd;
+  --md-secondary-container: #3e465a;
+  --md-on-secondary-container: #dbe2f9;
+  --md-tertiary: #b6c8de;
+  --md-tertiary-container: #37485a;
+  --md-surface: #111319;
+  --md-surface-dim: #0c0e13;
+  --md-surface-container-lowest: #0a0c10;
+  --md-surface-container-low: #191b22;
+  --md-surface-container: #1f222b;
+  --md-surface-container-high: #292d37;
+  --md-surface-container-highest: #343843;
+  --md-on-surface: #e3e4ec;
+  --md-on-surface-variant: #c5c7d5;
+  --md-outline: #8f92a2;
+  --md-outline-variant: #444756;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--md-surface);
+    color: var(--md-on-surface);
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: contain;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: 'Plus Jakarta Sans', 'DM Sans', system-ui, sans-serif;
+  }
+
+  button,
+  a,
+  select,
+  input[type="range"] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Custom Material You slider styling */
+input[type="range"].m3-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--md-surface-container-highest);
+  outline: none;
+}
+
+input[type="range"].m3-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: var(--md-primary);
+  border: 3px solid var(--md-surface-container-lowest);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+  cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].m3-slider::-webkit-slider-thumb:hover,
+input[type="range"].m3-slider:focus-visible::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+
+input[type="range"].m3-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: var(--md-primary);
+  border: 3px solid var(--md-surface-container-lowest);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+  cursor: pointer;
+}
+
+@layer utilities {
+  /* Safe-area padding helper for standalone PWA / APK notch & gesture bar */
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .pt-safe {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes m3-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-m3-enter {
+  animation: m3-fade-up 220ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-m3-enter {
+    animation: none;
+  }
+}
